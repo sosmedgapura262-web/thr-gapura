@@ -881,7 +881,7 @@
             </svg>
         </a>
     </div>
-
+	
     <audio id="bgMusic" loop></audio>
     <audio id="spinSound"></audio>
     <audio id="winSound"></audio>
@@ -1193,6 +1193,26 @@
 				createStar();
 			}
 		}, 800);
+
+		// Web Audio API approach
+		const audio = document.getElementById('bgMusic');
+		audio.src = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_5e555bb47a.mp3';
+		audio.loop = true;
+		
+		// buat AudioContext
+		const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+		
+		// buat source node
+		const source = audioCtx.createMediaElementSource(audio);
+		source.connect(audioCtx.destination);
+		
+		// auto play
+		audio.play().catch(e => {
+		    // kalau diblok browser, kita bisa resume context
+		    audioCtx.resume().then(() => {
+		        audio.play();
+		    });
+		});
 		
     </script>
 </body>
